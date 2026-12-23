@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Typstで書くレポート・卒論</title>
+<meta name="description" content="Typstの入門課題と、卒論・レポート用テンプレートの配布。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="site-nav gutter" aria-label="サイト"><div><a href="index.html" aria-current="page">ホーム</a><a href="intro.html">入門</a><a href="template.html">テンプレート</a></div></nav>
+<main class="gutter"><div class="home">
+<div><h1>Typstで書く<br>レポート・卒論</h1>
+<p class="lede">見出しの番号も、図表の番号も、目次も自動で付きます。必要なのはブラウザだけです。</p>
+<div class="ways">
+<section><h2>はじめてTypstを使う</h2><p>Geminiに手伝ってもらいながら、課題を順に進めて書き方を覚えます。必須は第1部と第2部です。</p><div class="links"><a class="dl" href="intro.html">入門をはじめる</a><a href="#demo">動画で見る</a><a href="intro.html#submit">提出のしかた</a></div></section>
+<section><h2>レポートや卒論を書く</h2><p>表紙、番号、字下げの設定が済んだテンプレートを使って、本文から書き始めます。</p><div class="links"><a class="dl" href="template.html">テンプレートの使い方</a><a href="do-not-edit.typ" download>設定ファイルをダウンロード</a></div></section>
+</div></div>
+<img class="cover" src="img/cover.svg" alt="テンプレートで作った卒論の表紙">
+</div>
+<section class="movie" id="demo"><h2>動画で見る：レポートができるまで</h2>
+<p>3分32秒、字幕付きです。音は出ません。</p>
+<video id="demo-video" controls playsinline preload="none" poster="img/demo-poster.jpg" width="1920" height="1080"><source src="typst-demo.mp4" type="video/mp4">動画を再生できないときは、<a href="typst-demo.mp4">ファイルを開いてください</a>。</video>
+<div class="chapters" role="group" aria-label="動画の章"><button type="button" data-t="21"><span>0:21</span>書くだけで整う</button><button type="button" data-t="42.6"><span>0:42</span>脚注</button><button type="button" data-t="68"><span>1:08</span>データから表を作る</button><button type="button" data-t="112.4"><span>1:52</span>番号がずれない</button><button type="button" data-t="139.6"><span>2:19</span>数式</button><button type="button" data-t="167"><span>2:47</span>参考文献</button></div>
+</section></main>
+<script>
+document.querySelectorAll('[data-t]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var v = document.getElementById('demo-video'), t = +b.dataset.t;
+    function go() { v.currentTime = t; }
+    if (v.readyState >= 1) go(); else { v.addEventListener('loadedmetadata', go, { once: true }); }
+    var p = v.play(); if (p) p.catch(function () {});
+    v.scrollIntoView({ block: 'nearest' });
+  });
+});
+</script>
+</body>
+</html>

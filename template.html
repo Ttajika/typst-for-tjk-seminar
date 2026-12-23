@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>卒論テンプレートの使い方</title>
+<meta name="description" content="Typstの卒論・レポート用テンプレートのダウンロードと使い方。コードと組み上がりを並べて示す。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shippori+Mincho+B1:wght@600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<nav class="site-nav gutter" aria-label="サイト"><div><a href="index.html">ホーム</a><a href="intro.html">入門</a><a href="template.html" aria-current="page">テンプレート</a></div></nav>
+<header class="site-head gutter"><div class="wide"><h1>卒論テンプレートの使い方</h1><p class="lede">コードをコピーして、自分の内容に書き換えてください。横か下にあるのが、組み上がった結果です。<a href="guide.pdf">PDF版</a>もあります。</p></div></header>
+<nav class="tabbar gutter" aria-label="目次"><div class="tabs"><a class="tab" href="#start">はじめかた</a><a class="tab" href="#s1">設定</a><a class="tab" href="#s2">文章</a><a class="tab" href="#s3">数式</a><a class="tab" href="#s4">定理</a><a class="tab" href="#s5">図と表</a><a class="tab" href="#s6">参考文献</a><a class="tab" href="#s7">執筆中</a><a class="tab" href="#s8">提出前</a></div></nav>
+<main class="gutter"><div class="wide">
+<section id="start"><h2>はじめかた</h2>
+<ol class="steps">
+<li><div class="step-text">設定ファイルをダウンロードします。必要なのはこの1つだけです。<br><a class="dl" href="do-not-edit.typ" download>do-not-edit.typ をダウンロード</a></div></li>
+<li><div class="step-text">typst.appでプロジェクトを作り、<code>do-not-edit.typ</code> をアップロードします。左端のいちばん上のアイコンでファイル一覧を開き、右上の上矢印のボタンを押します。プロジェクトの作り方は<a href="intro.html#guide">入門の「ガイダンス」</a>にあります。</div></li>
+<li><div class="step-text"><code>main.typ</code> の中身をすべて消し、次の「最初に書くこと」のコードを貼り付けて、題名や名前を書き換えます。</div></li>
+</ol>
+<aside class="callout"><p>入門の準備編で貼り付けたフォントとすき間の設定は、テンプレートに入っています。書き足す必要はありません。</p></aside></section>
+<section id="s1"><h2>最初に書くこと</h2>
+<p>論文の先頭に次のように書く。<code>do-not-edit.typ</code> は書き換えない。</p>
+<div class="pair"><div class="code"><button class="copy" type="button">コピー</button><pre><code><span class="t-kw">#import</span> <span class="t-str">&quot;do-not-edit.typ&quot;</span>: *
+<span class="t-kw">#show</span>: project.with(
+  title: <span class="t-str">&quot;最低賃金が雇用に与える影響&quot;</span>,
+  author: <span class="t-str">&quot;山田太郎&quot;</span>,
+  institution: <span class="t-str">&quot;〇〇大学経済学部&quot;</span>,
+  student-id: <span class="t-str">&quot;12345678&quot;</span>,
+  date: Today(style: <span class="t-str">&quot;ymd-jp&quot;</span>),   <span class="t-com">// 今日の日付。&quot;2026年12月23日&quot; と直接書いてもよい</span>
+  style: <span class="t-str">&quot;dissertation&quot;</span>,          <span class="t-com">// 卒論。レポートなら &quot;report&quot;</span>
+  draft: true,                    <span class="t-com">// 執筆中は true、提出するときは false</span>
+  target-chars: 20000,            <span class="t-com">// 目標文字数</span>
+)</code></pre></div><img class="cover" src="img/cover.svg" alt="左の設定でできる卒論の表紙"></div>
+</section>
+<section id="s2"><h2>文章を書く</h2>
+<p>段落は空行で区切る。字下げは自動なので、行頭に空白を入れない。見出しは <code>=</code> の数で階層が決まり、番号も自動で付く。</p>
+<div class="pair"><div class="code"><button class="copy" type="button">コピー</button><pre><code>雇用への影響は*理論だけでは*
+決まらない<span class="t-kw">#footnote</span>[買い手独占の
+場合など。]。
+
+論点は二つある。
+- 雇用量への影響
+- 労働時間への影響
+
++ まずデータを集める
++ 次に推定する</code></pre></div><img src="img/demo-01.svg" alt="強調、脚注、箇条書き、番号付きの列が組まれた結果" loading="lazy"></div>
+<div class="code"><button class="copy" type="button">コピー</button><pre><code>= はじめに <span class="t-pkg">&lt;sec:intro&gt;</span>      <span class="t-com">// 章</span>
+== 研究の背景               <span class="t-com">// 節</span>
+<span class="t-pkg">@sec:intro</span> で述べたように    <span class="t-com">// 章番号を参照する</span></code></pre></div>
+</section>
+<section id="s3"><h2>数式</h2>
+<p>文中の数式は <code>$x$</code>、独立した数式は <code>$ x $</code> のように内側に空白を入れる。番号が付くのは、<code>@</code> で参照した数式だけである。</p>
+<div class="pair"><div class="code"><button class="copy" type="button">コピー</button><pre><code>企業は利潤を最大化する。
+$ max_L p f(L) - w L $ <span class="t-pkg">&lt;eq:max&gt;</span>
+<span class="t-pkg">@eq:max</span> を解く。</code></pre></div><img src="img/demo-02.svg" alt="利潤最大化の式に番号(1)が付いた結果" loading="lazy"></div>
+<p>番号の代わりに名前を付けるには <code>aeq</code> を使う。</p>
+<div class="pair"><div class="code"><button class="copy" type="button">コピー</button><pre><code><span class="t-kw">#aeq</span>(<span class="t-str">&quot;foc&quot;</span>, name: <span class="t-str">&quot;FOC&quot;</span>, tag: true)[
+  $ p f&#x27;(L) = w $
+]
+<span class="t-pkg">@foc</span> より労働需要が決まる。</code></pre></div><img src="img/demo-03.svg" alt="一階条件の式に(FOC)と付いた結果" loading="lazy"></div>
+<p>独立した数式の次の文は、新しい段落として字下げされる。文を続けたいときは <code>ceq</code> で囲む。</p>
+<div class="pair"><div class="code"><button class="copy" type="button">コピー</button><pre><code>生産関数を
+<span class="t-kw">#ceq</span>[$ f(L) = sqrt(L) $]
+とする。</code></pre></div><img src="img/demo-04.svg" alt="生産関数の式の次の文が字下げされずに続く結果" loading="lazy"></div>
+</section>
+<section id="s4"><h2>定理と証明</h2>
+<div class="pair"><div class="code"><button class="copy" type="button">コピー</button><pre><code><span class="t-kw">#defi</span>(name: <span class="t-str">&quot;均衡&quot;</span>)[
+  需要と供給が等しい価格を
+  均衡価格という。
+] <span class="t-pkg">&lt;def:eq&gt;</span>
+
+<span class="t-kw">#theorem</span>[
+  均衡価格は一意である。
+] <span class="t-pkg">&lt;thm:uni&gt;</span>
+
+<span class="t-kw">#proof</span>[<span class="t-pkg">@def:eq</span> より従う。]
+
+<span class="t-pkg">@thm:uni</span> を使う。</code></pre></div><img src="img/demo-05.svg" alt="定義1、定理1、証明が組まれた結果" loading="lazy"></div>
+<p>ほかに <code>prop</code>（命題）、<code>lemma</code>（補題）、<code>cor</code>（系）、<code>assump</code>（仮定）、<code>hypo</code>（仮説）、<code>ex</code>（例）、<code>rem</code>（注意）、<code>claim</code>（主張）、<code>fact</code>（事実）がある。</p>
+</section>
+<section id="s5"><h2>図と表</h2>
+<p><code>caption</code> は必ず書く。「図1」と手で打たず、ラベルを付けて <code>@</code> で参照する。</p>
+<div class="pair"><div class="code"><button class="copy" type="button">コピー</button><pre><code><span class="t-kw">#figure</span>(
+  image(<span class="t-str">&quot;wage.png&quot;</span>, width: 80%),
+  caption: [賃金の推移],
+) <span class="t-pkg">&lt;fig:wage&gt;</span>
+
+<span class="t-pkg">@fig:wage</span> を見ると、</code></pre></div><img src="img/demo-06.svg" alt="図1と、図1を参照した文" loading="lazy"></div>
+<p>変数の一覧は <code>var-table</code>、回帰分析の結果は <code>reg-table</code> で作れる。<code>stars</code> は星の数、<code>stats</code> で使わない項目は <code>none</code> にする。</p>
+<div class="pair"><div class="code"><button class="copy" type="button">コピー</button><pre><code><span class="t-kw">#var-table</span>(vars: (
+  ($Y_(i t)$, [雇用率], [〇〇調査]),
+  ($X_(i t)$, [最低賃金], [〇〇省]),
+))</code></pre></div><img src="img/demo-07.svg" alt="変数名、定義、出典の表" loading="lazy"></div>
+<div class="pair"><div class="code"><button class="copy" type="button">コピー</button><pre><code><span class="t-kw">#reg-table</span>(
+  dep-var: <span class="t-str">&quot;雇用率&quot;</span>,
+  vars:  (<span class="t-str">&quot;最低賃金&quot;</span>, <span class="t-str">&quot;GDP成長率&quot;</span>),
+  coefs: (<span class="t-str">&quot;-0.12&quot;</span>, <span class="t-str">&quot;0.34&quot;</span>),
+  ses:   (<span class="t-str">&quot;0.05&quot;</span>, <span class="t-str">&quot;0.10&quot;</span>),
+  stars: (2, 3),
+  stats: (obs: <span class="t-str">&quot;470&quot;</span>, r2: <span class="t-str">&quot;0.61&quot;</span>,
+          adj-r2: none, f-stat: none),
+  caption: [推定結果],
+) <span class="t-pkg">&lt;tab:reg&gt;</span>
+
+<span class="t-pkg">@tab:reg</span> に結果を示す。</code></pre></div><img src="img/demo-08.svg" alt="係数、標準誤差、観測数、決定係数の回帰表" loading="lazy"></div>
+</section>
+<section id="s6"><h2>参考文献</h2>
+<p>文献リストは論文の最後に置く。<code>key</code> は本文の引用に使われ、リストには出ない。</p>
+<div class="pair"><div class="code"><button class="copy" type="button">コピー</button><pre><code><span class="t-pkg">@kandori</span> によれば、
+
+<span class="t-kw">#bibliography-list</span>(title: <span class="t-str">&quot;参考文献&quot;</span>)[
+  <span class="t-kw">#bib-item</span>(<span class="t-pkg">&lt;kandori&gt;</span>,
+    key: <span class="t-str">&quot;神取 (2014)&quot;</span>)[
+    神取道宏 (2014)『ミクロ経済学の力』
+    日本評論社。
+  ]
+]</code></pre></div><img src="img/demo-09.svg" alt="本文に「神取 (2014)」と出て、参考文献リストが付いた結果" loading="lazy"></div>
+</section>
+<section id="s7"><h2>執筆中に使える機能</h2>
+<p><code>draft: true</code> の間は、直すべき箇所が赤字で表示される。</p>
+<div class="pair"><div class="code"><button class="copy" type="button">コピー</button><pre><code>図3を見ると、増加しています。
+なので、２０２０年に注目する。</code></pre></div><img src="img/demo-10.svg" alt="手打ちの図番号、です・ます調、話し言葉、全角数字に赤字の警告が出た結果" loading="lazy"></div>
+<div class="pair"><div class="code"><button class="copy" type="button">コピー</button><pre><code>後で書く内容は残しておける。
+
+<span class="t-kw">#todo</span>[2023年のデータを足す]</code></pre></div><img src="img/demo-11.svg" alt="黄色のTODOが表示された結果" loading="lazy"></div>
+<div class="code"><button class="copy" type="button">コピー</button><pre><code><span class="t-kw">#chapter-progress</span>()        <span class="t-com">// 章ごとのページ数</span>
+<span class="t-kw">#todo-list</span>()               <span class="t-com">// TODO の一覧（最後に置く）</span>
+<span class="t-kw">#submission-checklist</span>()    <span class="t-com">// 提出前チェックリスト（最後に置く）</span></code></pre></div>
+</section>
+<section id="s8"><h2>提出する前に</h2>
+<ol><li>赤字と TODO がすべて消えているか確認する。</li>
+<li>チェックリストに ✗ が残っていないか確認する。</li>
+<li>先頭の <code>draft: true</code> を <code>draft: false</code> に変える。警告、TODO、文字数の表示が消える。</li>
+<li>PDF を書き出し、全ページに目を通してから提出する。</li>
+</ol>
+</section>
+</div></main>
+<script>
+document.addEventListener('click', async function (e) {
+  var b = e.target.closest('.copy'); if (!b) return;
+  var c = b.parentNode.querySelector('code'), ok = true;
+  try { await navigator.clipboard.writeText(c.textContent); }
+  catch (err) { ok = false; getSelection().selectAllChildren(c); }
+  b.textContent = ok ? 'コピーしました' : '選択しました'; b.classList.toggle('ok', ok);
+  setTimeout(function () { b.textContent = 'コピー'; b.classList.remove('ok'); }, 1600);
+});
+</script>
+</body>
+</html>
